@@ -34,7 +34,7 @@ There are two projects named `A` and `B`. `A` want to access `B`.
 
 # Mechanism
 * Add a new MSBuild element `InternalsVisibleFrom` to collect information of projects which we want access to.
-* Changes to C#/VB `.targets` files to pass the information to their corresponding MSBuild task.
+* Changes to C#/VB `.targets` files to pass the information to their corresponding MSBuild tasks.
 * Add a new input property `FriendAccessibleAssemblies` to accept information and pass to compiler executable via a new compiler option.
 * Add a new compiler option `friendaccessto` for both C#/VB compiler to accept information. It is at this stage, strings that contains information of projects are processed, **name** and **public key**(if specified) will be collected and wrapped into CompilationOptions and then wrapped into Compilation.
 * Add a new method `GetFriendAccessibleAssemblyPublicKeys` to both _public_ and _internal_ `AssemblySymbol` and its derived types to fetch public keys of friend accessible assemblies in order to process them.
