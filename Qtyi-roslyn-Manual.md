@@ -8,15 +8,17 @@ Qtyi/roslyn is a fork of [dotnet/roslyn](https://github.com/qtyi/roslyn/) and ba
   * If you want to develop in a new Visual Studio hive, you shall following this steps:
     1. Install Visual Studio with version higher than `17.4`.
     2. Clone this repository.
-    3. Run Restore.cmd.
-    4. Run Deploy.cmd.
+    3. Switch to branch (named like `4.5.0`).
+    4. Run Restore.cmd.
+    5. Run Deploy.cmd.
     * It then shall startup a Visual Studio instance named **Qtyi**. You can also startup this instance by `devenv /rootsuffix Qtyi` via **Developer Command Prompt** / **Developer Powershell**.
   * If you want to use in your daily developing, you shall following this steps:
     1. Install Visual Studio with version higher than `17.4`.
     2. Clone this repository.
-    3. Run Restore.cmd.
-    4. Run Pack.cmd.
-    5. Find extension files with `.vsix` extension in `/artifacts/VSSetup/Release` and double click to install.
+    3. Switch to branch (named like `4.5.0`).
+    4. Run Restore.cmd.
+    5. Run Pack.cmd.
+    6. Find extension files with `.vsix` extension in `/artifacts/VSSetup/Release` and double click to install.
 
 ## Sample
 There are two projects named `A` and `B`. `A` want to access `B`.
@@ -38,11 +40,10 @@ There are two projects named `A` and `B`. `A` want to access `B`.
 * Add a new input property `FriendAccessibleAssemblies` to accept information and pass to compiler executable via a new compiler option.
 * Add a new compiler option `friendaccessto` for both C#/VB compiler to accept information. It is at this stage, strings that contains information of projects are processed, **name** and **public key**(if specified) will be collected and wrapped into CompilationOptions and then wrapped into Compilation.
 * Add a new method `GetFriendAccessibleAssemblyPublicKeys` to both _public_ and _internal_ `AssemblySymbol` and its derived types to fetch public keys of friend accessible assemblies in order to process them.
-* Big change to ReferenceManager, to pass Compilation into, to let ReferenceManager check **name**/**public key** dictionary in CompilationOptions in Compilation to determine whether other PE assemblies shall expose internals to us.
+* Big change to `ReferenceManager`, to pass Compilation into, to let ReferenceManager check **name**/**public key** dictionary in CompilationOptions in Compilation to determine whether other PE assemblies shall expose internals to us.
 * `SourceAssemblySymbol` check emptiness of **name**/**public key** dictionary to determine whether we import internals or not (that will effect whether an important attribute to be embedded).
-* Add a new method `GetFriendAccessibleAssemblyPublicKeys` to both _public_ and _internal_ `AssemblySymbol` and its derived types to fetch public keys of friend accessible assemblies in order to process them.
 * Add a new important method `PerformIVFCheck` to deal with the opposite situation to original `PerformIVTCheck`.
 * Then we have information of whether we import internals, which access-wanting actions are legal and which are illegal. We report diagnostics for those illegal actions.
 * Add a new synthesised attribute symbol `IgnoresAccessChecksToAttributeSymbol` to embed into output assemby if we import internals.
-* Changes to PEAssemblyBuilder and PEModuleBuilder to emit `IgnoresAccessChecksTo` attribute syntax for each legal access-wanting.
+* Changes to `PEAssemblyBuilder` and `PEModuleBuilder` to emit `IgnoresAccessChecksTo` attribute syntax for each legal access-wanting.
 * Thanks to the magic attribute `IgnoresAccessChecksTo` supported by .NET runtime, we can freely access internals from whoever we want.
