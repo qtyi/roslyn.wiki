@@ -17,7 +17,7 @@ Insert a new text into the file at the specified position.
 public void InsertText(SyntaxTree tree, int position, string newText) // C#
 ```
 ```VB
-Public Sub InsertText(tree As SyntaxTree, position As Position, newText As String) ' Visual Basic
+Public Sub InsertText(tree As SyntaxTree, position As Integer, newText As String) ' Visual Basic
 ```
 * `tree`: An existing `SyntaxTree` in `Compilation`.
 * `position`: Character position to insert the text.
