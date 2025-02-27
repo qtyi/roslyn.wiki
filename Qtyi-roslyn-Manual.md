@@ -4,6 +4,7 @@ Qtyi/roslyn is a fork of [dotnet/roslyn](https://github.com/qtyi/roslyn/) and pr
 Available features:
 * [internals-visible-from](/qtyi/roslyn/wiki/Access-Internal-Members)
 * [generic-alias](/qtyi/roslyn/wiki/Generic-Imports)
+* [source-modification](/qtyi/roslyn/wiki/Modificative-Source-Generator)
 
 # Installing
 * For cli users, you shall add the NuGet package [Qtyi.Net.Compilers.Toolset.DevEnv](https://www.nuget.org/packages/Qtyi.Net.Compilers.Toolset.DevEnv/) to your C#/VB projects. Compilers in this package will override the version installed with MSBuild.
