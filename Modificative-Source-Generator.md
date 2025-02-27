@@ -1,4 +1,4 @@
-The `source-modification` feature provides the capability to modify/remove existing syntax trees from compilation as free as we add additional source to it.
+The `source-modification` feature provides the capability to modify/remove existing syntax trees from compilation as free as we add additional sources to it.
 
 # New API
 ### SyntaxTreesProvider
@@ -17,7 +17,7 @@ Insert a new text into the file at the specified position.
 public void InsertText(SyntaxTree tree, int position, string newText) // C#
 ```
 ```VB
-Public Sub InsertText(tree As SyntaxTree, position As Position, newText as String) ' Visual Basic
+Public Sub InsertText(tree As SyntaxTree, position As Position, newText As String) ' Visual Basic
 ```
 * `tree`: An existing `SyntaxTree` in `Compilation`.
 * `position`: Character position to insert the text.
@@ -30,7 +30,7 @@ Replace the text in the file in the specified span.
 public void ReplaceText(SyntaxTree tree, TextSpan span, string newText) // C#
 ```
 ```VB
-Public Sub ReplaceText(tree As SyntaxTree, span As TextSpan, newText as String) ' Visual Basic
+Public Sub ReplaceText(tree As SyntaxTree, span As TextSpan, newText As String) ' Visual Basic
 ```
 * `tree`: An existing `SyntaxTree` in `Compilation`.
 * `span`: Character position span of the original text to be replaced.
