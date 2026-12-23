@@ -27,13 +27,19 @@ Roslyn version):
 |---|---|---|
 | `Qtyi.Roslyn.InternalsVisibleFrom` | `Microsoft.CodeAnalysis` | All-in-one metapackage. References `Workspaces.CSharp` and `Workspaces.VisualBasic`; contains no assemblies itself. |
 | `Qtyi.Roslyn.InternalsVisibleFrom.Compilers` | `Microsoft.CodeAnalysis.Compilers` | Metapackage for both compilers. References `CSharp` and `VisualBasic`; contains no Workspaces assemblies. |
-| `Qtyi.Roslyn.InternalsVisibleFrom.Compilers.Toolset` | `Microsoft.Net.Compilers.Toolset` | MSBuild compiler toolset: `csc`, `vbc`, `VBCSCompiler`, `csi`, MSBuild tasks/targets and compiler assemblies. This package wires `@(InternalsVisibleFrom)` to `/friendaccessto`. |
+| `Qtyi.Roslyn.InternalsVisibleFrom.Compilers.Toolset` | `Microsoft.Net.Compilers.Toolset`[^toolset] | MSBuild compiler toolset: `csc`, `vbc`, `VBCSCompiler`, `csi`, MSBuild tasks/targets and compiler assemblies. This package wires `@(InternalsVisibleFrom)` to `/friendaccessto`. |
 | `Qtyi.Roslyn.InternalsVisibleFrom.Common` | `Microsoft.CodeAnalysis.Common` | `Microsoft.CodeAnalysis.dll`: core compiler API and shared `InternalsVisibleFrom` infrastructure. |
 | `Qtyi.Roslyn.InternalsVisibleFrom.CSharp` | `Microsoft.CodeAnalysis.CSharp` | `Microsoft.CodeAnalysis.CSharp.dll`: C# compiler, `/friendaccessto` command-line and options, friend-access checks and emit. |
 | `Qtyi.Roslyn.InternalsVisibleFrom.VisualBasic` | `Microsoft.CodeAnalysis.VisualBasic` | `Microsoft.CodeAnalysis.VisualBasic.dll`: Visual Basic compiler, `/friendaccessto` command-line and options, friend-access checks and emit. |
 | `Qtyi.Roslyn.InternalsVisibleFrom.Workspaces` | `Microsoft.CodeAnalysis.Workspaces.Common` | `Microsoft.CodeAnalysis.Workspaces.dll`: shared Workspaces APIs and option serialization plumbing. |
 | `Qtyi.Roslyn.InternalsVisibleFrom.Workspaces.CSharp` | `Microsoft.CodeAnalysis.CSharp.Workspaces` | `Microsoft.CodeAnalysis.CSharp.Workspaces.dll`: C# Workspaces services, including `CSharpOptionsSerializationService`. |
 | `Qtyi.Roslyn.InternalsVisibleFrom.Workspaces.VisualBasic` | `Microsoft.CodeAnalysis.VisualBasic.Workspaces` | `Microsoft.CodeAnalysis.VisualBasic.Workspaces.dll`: Visual Basic Workspaces services, including `VisualBasicOptionsSerializationService`. |
+
+[^toolset]: For Roslyn `2.3.0`–`2.10.0` and `3.0.0`, the official
+`Microsoft.Net.Compilers.Toolset` package does not exist. In those versions the Qtyi
+`.Compilers.Toolset` package is built from the corresponding official
+`Microsoft.Net.Compilers` package instead. The Qtyi package ID is the same across all
+versions.
 
 ## Installing
 
@@ -69,6 +75,10 @@ assemblies whose internals you want to access with `InternalsVisibleFrom`:
 - Qtyi packages depend on each other with exact versions, for example
   `Qtyi.Roslyn.InternalsVisibleFrom.Workspaces.CSharp` depends on `CSharp`, `Workspaces`
   and `Common` at the same version.
+- Roslyn 2.x packages preserve that version's official dependency graph: for example,
+  `Workspaces.CSharp` and `Workspaces.VisualBasic` depend directly on their language
+  package and `Workspaces` while `Common` is transitive (the 3.x+ packages have a
+  direct `Common` dependency).
 - `Qtyi.Roslyn.InternalsVisibleFrom.Compilers.Toolset` is a build-time toolset package,
   not a normal library reference.
 - Target frameworks, third-party dependencies and package asset layout mirror the
@@ -77,6 +87,17 @@ assemblies whose internals you want to access with `InternalsVisibleFrom`:
 - Do not reference both the official `Microsoft.CodeAnalysis.*` packages and the matching
   Qtyi packages in the same project: both provide assemblies with the same names.
 - The packages are licensed under the MIT license.
+
+## Building packages from source
+
+The packaging layer is included in each `*-internals-visible-from` branch:
+
+- Roslyn 3.0.0 and later: `eng/pack-qtyi.ps1` (uses `eng/targets/QtyiPackaging.targets`;
+  run `dotnet restore -p:QtyiPackaging=true` and `dotnet pack` as wrapped by the script).
+- Roslyn 2.7.0–2.10.0: `build/scripts/pack-qtyi.ps1` and
+  `src/NuGet/Qtyi/QtyiPack.csproj`.
+- Roslyn 2.3.0–2.6.1: `build/scripts/pack-qtyi.ps1` and the nuspecs under
+  `src/NuGet/Qtyi/`.
 
 ## Package metadata
 
