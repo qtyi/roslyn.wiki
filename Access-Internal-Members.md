@@ -27,3 +27,10 @@ There are two projects named `A` and `B`. `A` want to access `B`.
 * Add a new synthesised attribute symbol `IgnoresAccessChecksToAttributeSymbol` to embed into output assemby if we import internals.
 * Changes to `PEAssemblyBuilder` and `PEModuleBuilder` to emit `IgnoresAccessChecksTo` attribute syntax for each legal access-wanting.
 * Thanks to the magic attribute `IgnoresAccessChecksTo` supported by .NET runtime, we can freely access internals from whoever we want.
+
+# NuGet packages
+
+Prebuilt Qtyi/roslyn packages with `InternalsVisibleFrom` support are available for
+Roslyn versions `2.3.0` through `5.13.0`. See
+[NuGet packages](/qtyi/roslyn/wiki/NuGet-Packages) for the package list, official package
+counterparts and installation examples.
